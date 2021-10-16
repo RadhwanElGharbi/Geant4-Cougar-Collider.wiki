@@ -32,12 +32,3 @@ You should be able to see something like this:
 # Compiling rdecay02
 In your terminal, change the directory to that of your build folder. You can determine the directory of your folder by right-clicking it and selecting “Properties”. Make sure to add the name of the build folder in case it's missing. When you hit enter, you should be able to see that you’re in the build directory.
 ![](https://i.ibb.co/q55d1qT/image.png)
-
-## VM Shared folders
-Sometimes you will find it convenient to exchange files and folders between your Virtual Machine and your host Operating System.
-* Open your virtual machine
-* After it’s done booting, locate the VM top bar, click on Player > Manage > Virtual Machine Settings 
-![](https://i.ibb.co/wW3SpPG/image.png)
-
-* A window will pop up for you. Click on “Options” at the top, Shared Folders, and make sure it is put on “Always Enabled”
-![](https://i.ibb.co/BrWxkbR/image.png)
