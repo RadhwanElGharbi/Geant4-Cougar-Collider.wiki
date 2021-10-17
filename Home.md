@@ -46,8 +46,17 @@ At this point, CMake has placed the necessary files and instructions to compile 
 
 ![](https://i.ibb.co/L5s2dTL/image.png)
 
-If you make any changes to the header or source files in your `rdecay02`
+If you make any changes to the files in your `rdecay02`, all you need to do is enter the command `make` and that will update the contents of the build folder.
 
-This indicates that your application has been successfully built and the executable has been added. You can see a file inside the build folder called `rdecay02.exe`. To start it, all you need to do is enter the file's name, `rdecay02`, in your terminal. You should be able to see a window pop up.
+This indicates that your application has been successfully built and the executable has been added. You can see a file inside the build folder called `rdecay02.exe`.
+
+# Running your first GEANT4 application
+After compilation, you should run your program simply by entering the executable file's name, `rdecay02`, in your terminal. Make sure you are in the build directory when doing this.
+
+![](https://i.ibb.co/7k64mg2/image.png)
+
+Your application will run and this window should pop up for you:
 
 ![](https://i.ibb.co/nwz9GtT/image.png)
+
+**NOTE:** This is your rdecay02 application. Think of it like you have just launched a game on your computer. However, the game hasn’t started yet and is waiting for your input.
