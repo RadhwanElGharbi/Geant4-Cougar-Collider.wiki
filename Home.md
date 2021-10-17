@@ -1,5 +1,5 @@
 # Intro
-The purpose of this repository is to provide a comprehensive guide for the GEANT4 Monte-Carlo simulation software. The guide will use the rdecay02 project to teach the different elements of a GEANT4 application. This includes:
+The purpose of this repository is to provide a comprehensive beginners' guide for the GEANT4 Monte-Carlo simulation software. The guide will use the [rdecay02 project](https://gitlab.physik.uni-kiel.de/geant4/geant4/-/blob/master/examples/extended/radioactivedecay/rdecay02/) to teach the different elements of a GEANT4 application. This includes:
 * Detector Geometry
 * Elements and materials
 * Run action files
@@ -20,7 +20,7 @@ Use command `cd path_of_directory_here`
 Once you are in the desired directory, you can clone this repository using the following command:
 `git clone https://github.com/RadhwanElGharbi/Geant4-Cougar-Collider.git`
 
-You should be able to see a folder with the same name as this repository in your desired destination. You can also find the rdecay02 project folder that you will be working with throughout this project.
+You should be able to see a folder with the same name as this repository in your desired destination. You can also find the `rdecay02` project folder that you will be working with throughout this project.
 
 Choose a directory to create your build folder in. The build folder will contain all the compiled code of rdecay02 and the executable file that opens the GEANT4 application up. Use the same `cd` command to switch directories. It is advised to use the same directory to keep everything localized. To create the build folder, enter the following command:
 `mkdir rdecay02-Build`
@@ -32,3 +32,18 @@ You should be able to see something like this:
 # Compiling rdecay02
 In your terminal, change the directory to that of your build folder. You can determine the directory of your folder by right-clicking it and selecting “Properties”. Make sure to add the name of the build folder in case it's missing. When you hit enter, you should be able to see that you’re in the build directory.
 ![](https://i.ibb.co/q55d1qT/image.png)
+
+
+Using CMake, you will now compile the files from the `rdecay02` folder to your `rdecay02-Build` folder. Use the following command to do so while in your build directory:
+`cmake -DGeant4_DIR=$G4COMP directory_of_rdecay02_folder`
+
+If you have followed all steps correctly so far, your terminal should look something like this:
+![](https://i.ibb.co/Bzy5sTh/image.png)
+
+At this point, CMake has placed the necessary files and instructions to compile the actual application and create the executable. What needs to happen now is to compile everything. All you need to do is enter the command `make` in your terminal and you should be able to see the following:
+![](https://i.ibb.co/L5s2dTL/image.png)
+
+If you make any changes to the header or source files in your `rdecay02`
+
+This indicates that your application has been successfully built and the executable has been added. You can see a file inside the build folder called `rdecay02.exe`. To start it, all you need to do is enter the file's name, `rdecay02`, in your terminal. You should be able to see a window pop up.
+![](https://i.ibb.co/nwz9GtT/image.png)
