@@ -60,3 +60,17 @@ Your application will run and this window should pop up for you:
 ![](https://i.ibb.co/nwz9GtT/image.png)
 
 **NOTE:** This is your rdecay02 application. Think of it like you have just launched a game on your computer. However, the game hasn’t started yet and is waiting for your input.
+
+Going with the game analogy, what you want to do is start a new game. In here what you want to do is initialize the run. To do this, use the command `/run/initialize`. Another command you can use that achieves the same purpose but creates a visualization is `/control/execute vis.mac` with `vis.mac` being a file with a set of commands that are automatically inputted for you. Such a file is called a macro and it relieves you of the tedious task of having to run the same set of commands every time you launch a GEANT4 application.
+
+![](https://i.ibb.co/0j0mt57/image.png)
+
+Now, you should be able to see your detector geometry. You can use your mouse to shift your perspective around the geometry.
+
+![](https://i.ibb.co/s9GFNQc/image.png)
+
+To have an even clearer vision of how the detector geometry looks like, press on the `wireframe` button at the top of your application.
+
+![](https://i.ibb.co/PM7s24z/image.png) 
+
+Now, right-click on your geometry, go `Special>Auxiliary Edges>On` ![](https://i.ibb.co/Ld15XfX/image.png)
