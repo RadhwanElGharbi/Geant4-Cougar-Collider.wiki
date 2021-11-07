@@ -13,6 +13,8 @@ The purpose of this repository is to provide a comprehensive beginners' guide fo
 * Creating macros to automate commands
 * Creating Messenger commands
 
+[![IMAGE ALT TEXT HERE](https://i.ibb.co/tbDhygr/image.png)](https://drive.google.com/file/d/1WRPBCGzlNf87dIHzRPIo0rBnM7bSOx_P/view?usp=sharing)
+
 # Setup
 On your virtual machine, open a terminal and switch to the directory you want to install the project in.
 Use command `cd path_of_directory_here`
