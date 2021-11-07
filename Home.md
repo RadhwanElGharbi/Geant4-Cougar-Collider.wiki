@@ -73,4 +73,51 @@ To have an even clearer vision of how the detector geometry looks like, press on
 
 ![](https://i.ibb.co/PM7s24z/image.png) 
 
-Now, right-click on your geometry, go `Special>Auxiliary Edges>On` ![](https://i.ibb.co/Ld15XfX/image.png)
+Now, right-click on your geometry, go `Special>Auxiliary Edges>On`
+
+ ![](https://i.ibb.co/Ld15XfX/image.png)
+
+Your geometry should look something like this:
+
+![](https://i.ibb.co/sygVQGF/image.png)
+
+## Reading relevant information
+It is crucially important to know that your GEANT4 application is running correctly and doesn't have any flaws. A good way to do this is to have lines in your code that output certain variables which you can then confirm whether or not they are what you expected to see. If you look at your GEANT4 Terminal or your actual Terminal, you can find the information about your detector somewhere around the top (In your terminal you can click on `Search` in the toolbar and enter `Target`:
+
+![](https://i.ibb.co/zVVS5Tt/image.png)
+
+What do we see here? First, we see that the Target has a length of 1 cm, a radius of 5 mm, and is made of Cesium Iodide (G4_CESIUM_IODIDE is the name that GEANT4 identifies it with). Then we can see that the Detector has a length of 5 cm, a thickness of 2 cm, and is made of Germanium. Below, we can see the specifications of the materials used. For example, the density of Cesium Iodide here is 4.510 g/cm3, and its temperature is 293.15K. Having this sort of information displayed is important to check whether or not your application has the expected values. Error-ridden values can yield very misleading results.
+
+## Getting familiar with the commands
+In GEANT4, there are a set of commands that you can use before and after you initialized your run that accomplishes a variety of tasks. These commands can be seen in the box to the left under `Help`
+
+![](https://i.ibb.co/R2fZGDq/image.png)
+
+You can expand any of these sets of commands and see their descriptions as well as guidance for how they are to be used. For example, after initializing your application, the set under `/gun` contains commands that control the characteristics of the particle you want to use. Such commands manipulate what type of particle you want to use (use the command `/run/particle/dumpList` to see a list of available particles), its position and direction, its momentum, its time, as well as its energy. If you were to charge nothing using these commands, a default particle would be used called Geantino (Not a real particle, only used to debug issues in GEANT4 applications).
+
+![](https://i.ibb.co/hLvj1wR/image.png)
+
+## First simulation
+Now that you know what commands are, go to your rdecay02-Build folder and locate a file called `debug.mac`. Once you open that file, you will be able to see a set of commands that are exactly the same as those we mentioned earlier. These files that have the extension `.mac` are called Macro files, and they are particularly useful in automating the process of entering commands, as mentioned earlier. Every time you want to simulate something, you can use the command `/control/execute name_of_macro.mac` and it will automatically read all of the commands inside, instead of having to manually enter them.
+
+![](https://i.ibb.co/ts7hDpg/image.png)
+
+In your GEANT4 application, enter the command `/control/execute debug.mac`
+
+![](https://i.ibb.co/QHHqK9R/image.png)
+
+You should be able to see a bunch of tracks with different colors coming from the center of your geometry:
+
+![](https://i.ibb.co/NytGZvK/image.png)
+
+Go back to the file `debug.mac`. The following picture details exactly what the commands do:
+
+![](https://i.ibb.co/1m9VT1S/image.png)
+
+The last line `/run/beamOn 1` is the one where we finally simulate the run. A lot of GEANT4 applications that require really accurate data run their beams on for upwards to hundreds of millions or even billions of events, and this is the principle of what is called a **Monte-Carlo simulation**. By pressing the green play button at the top of your GEANT4 application (which essentially is the command `/run/beamOn 1`), you can see that each time you get different tracks.
+
+![](https://i.ibb.co/JtzRZmp/image.png)
+
+You can also zoom in more to see shorter tracks. Keep in mind that colors in visualization are indicative of the charge of the particle. For the project `rdecay02` in particular, gammas (photons) are green, neutrons are yellow, negative particles (e-, ...) are red, positive particles (e+, ions, ...) are blue, and neutral particles (pi0, ...) are grey.
+
+![](https://i.ibb.co/TB2dPZv/image.png)
