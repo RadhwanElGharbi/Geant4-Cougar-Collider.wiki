@@ -109,4 +109,10 @@ Then, what you want to do is go under where you defined your wood material and i
 
 ![](https://i.ibb.co/ymz6P0r/image.png)
 
-Save the changes you made on your `DetectorConstruction.cc` file by either pressing `Crtl+S` or clicking on the Save button. Now open up a terminal and switch directories to your build folder, then launch rdecay02. After that, initialize your application by either doing `/run/initialize` or `/control/execute vis.mac`. Once you have done this, find the output lines that specified the Length, Radius, Thickness, and material of the geometry. You should be able to see now that the material that the Detector is made out of is `wood`. You can also see the characteristics of wood below, as well as the information of the elements that make it up. Now you should be proficient enough to make your own materials and geometries and define them properly.
+Save the changes you made on your `DetectorConstruction.cc` file by either pressing `Crtl+S` or clicking on the Save button. Now open up a terminal and switch directories to your build folder. As always, you need to enter the command `make` in your terminal each time you make changes to your `rdecay02` project. Now, launch rdecay02 by typing it on the terminal. After that, initialize your application by either doing `/run/initialize` or `/control/execute vis.mac`. Once you have done this, find the output lines that specify the Length, Radius, Thickness, and material of the geometry. You should be able to see now that the material that the Detector is made out of is `wood`. You can also see the characteristics of wood below, as well as the information of the elements that make it up. 
+
+![](https://i.ibb.co/PYdkHkb/image.png)
+
+![](https://i.ibb.co/44s48Bd/image.png)
+
+Now you should be proficient enough to make your own materials and geometries and define them properly.
