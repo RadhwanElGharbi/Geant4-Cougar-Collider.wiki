@@ -64,3 +64,38 @@ Another way to create a material is to use the classes `G4Element` and `G4Materi
 In order to make a compound with the now defined elements, we need to first create the material and give it its characteristics. You can think of this as creating the template and characteristics of a molecule, but not yet giving it the associated elements:
 
 ![](https://i.ibb.co/yXWxyKN/image.png)
+
+Now what you need to do is add the elements to this compound using the function `AddElement()`. Note that the second parameter in `AddElement()` is the percentage of that element that exists in the compound. If air is composed of 70% Nitrogen and 30% Oxygen, their fraction masses should be 0.7 and 0.3 respectively. The fraction masses of ALL elements involved in a compound **MUST** add up to 1 (100%):
+
+![](https://i.ibb.co/Qj5rdcZ/image.png)
+
+## Example: creating Wood material
+To reinforce our understanding of how to build materials, we are going to go over how to make wood. Follow these steps carefully and you will understand what it takes to create any compound material.
+
+### Acquire information
+First, we need to know the composition of wood. We can do that using a simple google search:
+
+![](https://i.ibb.co/jLhVY8q/image.png)
+
+We can immediately see that wood is made of approximately 50% Carbon (fraction mass of 0.5), 42% Oxygen (fraction mass of 0.42), 6% Hydrogen (fraction mass of 0.06), 1% Nitrogen (fraction mass of 0.01), and 1% of other elements (You can choose to add whichever elements you think you need here but they must add up to a Fraction mass of 0.01).
+
+### Build the elements
+Nitrogen and Oxygen have already been built for us, so we need to add Carbon, Hydrogen, and some of the minerals. For this demonstration, the only minerals added will be Calcium, Potassium, and Sodium. To get the relevant information about these atoms, either refer to your periodic table or look up their atomic number and molar mass on your preferred search engine. In this periodic table, the elements that are to be used have been marked with red:
+
+![](https://i.ibb.co/RS3n9Zw/image.png)
+
+Using information from here, we can start to fill the parameters of the `G4Element` objects:
+
+![](https://i.ibb.co/dBbKxpq/image.png)
+
+### Create the compound
+Now, let's create a `G4Material` object called `wood` and define its properties.
+Through a simple google search, we can find that the density of wood substance is about 1.5 g/cm3. Then, we know that the composition of wood consists of Carbon, Oxygen, Hydrogen, Nitrogen, and in our particular case Calcium, Potassium, and Sodium, totaling 7 components, which is what goes into the second parameter. Third, we know that wood is a solid object, so we set this third parameter to be `kStateSolid`. We can assume the wood is at room temperature, which is 293 Kelvin. We can omit pressure as it is not possible to get the pressure of a solid at the moment. Here is what it should look like:
+
+![](https://i.ibb.co/3MhMXCx/image.png)
+
+### Add the elements to the compound
+All that's left for us to do is add the atoms that make up this compound. Refer to the fractions of masses we got earlier. Once you have done everything, all the code you have now written should look something like this:
+
+
+![](https://i.ibb.co/fGGbKSZ/image.png)
