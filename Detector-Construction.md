@@ -99,3 +99,14 @@ All that's left for us to do is add the atoms that make up this compound. Refer 
 
 
 ![](https://i.ibb.co/fGGbKSZ/image.png)
+
+### Make your detector out of wood
+The variable that defines your detector's material is called `fDetectorMater`. It should be location under the function `void DetectorConstruction::DefineMaterials()` or at line 94. As it stands, the material it is defined by is Germanium. You can however change this by first erasing that line of code:
+
+![](https://i.ibb.co/xfPLdjq/image.png)
+
+Then, what you want to do is go under where you defined your wood material and include the line `fDetectorMater = wood;`
+
+![](https://i.ibb.co/ymz6P0r/image.png)
+
+Save the changes you made on your `DetectorConstruction.cc` file by either pressing `Crtl+S` or clicking on the Save button. Now open up a terminal and switch directories to your build folder, then launch rdecay02. After that, initialize your application by either doing `/run/initialize` or `/control/execute vis.mac`. Once you have done this, find the output lines that specified the Length, Radius, Thickness, and material of the geometry. You should be able to see now that the material that the Detector is made out of is `wood`. You can also see the characteristics of wood below, as well as the information of the elements that make it up. Now you should be proficient enough to make your own materials and geometries and define them properly.
