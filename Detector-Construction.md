@@ -69,7 +69,7 @@ Now what you need to do is add the elements to this compound using the function 
 
 ![](https://i.ibb.co/Qj5rdcZ/image.png)
 
-## Example: creating Wood material
+## Example 1: creating Wood material
 To reinforce our understanding of how to build materials, we are going to go over how to make wood. Follow these steps carefully and you will understand what it takes to create any compound material.
 
 ### Acquire information
@@ -116,3 +116,41 @@ Save the changes you made on your `DetectorConstruction.cc` file by either press
 ![](https://i.ibb.co/44s48Bd/image.png)
 
 Now you should be proficient enough to make your own materials and geometries and define them properly.
+
+## Example 2: Creating new Geometries
+
+The easiest way to create new geometries is copy/paste code already written and alter it to fit what you need. A few things to keep in mind when creating a new component:
+1. Shape of the component (G4Box, G4Tubs...)
+2. Logical Volume
+3. Physical Placement
+4. Material
+
+Always keep in mind what variables are already defined and what variables you need to define in the header files.
+
+### Copy paste the geometry definition from a defined geometry
+
+This is under the function `G4VPhysicalVolume* DetectorConstruction::ConstructVolumes()`
+
+![](https://i.ibb.co/V06znLf/image.png)
+
+### Change the variable names
+
+![](https://i.ibb.co/ns9jCHf/image.png)
+
+### Determine the correct geometry (Inner radius, outer radius, half-length)
+
+![](https://i.ibb.co/tXBXNFk/image.png)
+
+![](https://i.ibb.co/Jxd4HjL/image.png)
+
+### Define the new variables that you added in the header `DetectorConstruction.hh`
+In the previous illustration, we have added new variables that were not defined, such as `fShieldThickness`, `fShieldLength`, `fShieldMater`, and `fLogicShield`. These need to be defined on the header file `DetectorConstruction.hh`. Just as previously, copy paste a section and change the variable names:
+
+![](https://i.ibb.co/r2RjcqY/image.png)
+
+
+
+Make sure you change the parameters of the World radius and length for the Shield to fit in it. Such information is defined both in the function `DetectorConstruction::DetectorConstruction()` and `G4VPhysicalVolume* DetectorConstruction::ConstructVolumes()`:
+
+
+### 
