@@ -86,7 +86,7 @@ Nitrogen and Oxygen have already been built for us, so we need to add Carbon, Hy
 
 Using information from here, we can start to fill the parameters of the `G4Element` objects:
 
-![](https://i.ibb.co/dBbKxpq/image.png)
+![](https://i.ibb.co/VMP8km1/image.png)
 
 ### Create the compound
 Now, let's create a `G4Material` object called `wood` and define its properties.
@@ -165,7 +165,7 @@ As previously explained in this tutorial, all parts of the detector MUST be insi
 
 ![](https://i.ibb.co/k5cR9mz/image.png)
 
-### Adding Geometries Checklist
+### Geometry Checklist
 1. The shape (G4Box, G4Tubs etc...), logical volume (G4LogicalVolume*), and physical placement (G4PVPlacement) are defined.
 2. The dimensions of the shape are correctly identified.
 3. The new variables `fLogicShield`, `fShieldLength`, `fShieldThickness`, `fShieldMater` are defined in the Header file `DetectorConstruction.hh`.
@@ -175,3 +175,23 @@ As previously explained in this tutorial, all parts of the detector MUST be insi
 7. No errors when compiling.
 8. No errors when running the application.
 9. New geometry shows up when using visualization.
+
+### Recommended: printing values of new components in the terminal
+
+In the illustration below you will see our very familiar detector geometries (Target length, radius, and material, Detector length, thickness, and material):
+
+![](https://i.ibb.co/sjb7fbC/image.png)
+
+However, this does not show us any information about the dimensions or material of the newly added Shield. In order to do this, we need to go back in our `DetectorConstruction.cc` file and locate the function `void DetectorConstruction::PrintParameters()`. This is where the printing of parameters occurs using a few `G4cout` print statements.
+
+![](https://i.ibb.co/8jDFnRh/image.png)
+
+All you need to do is copy-paste accordingly:
+
+![](https://i.ibb.co/nbGNCVj/image.png)
+
+Don't forget to re-compile your edited files using the command `make` in your terminal.
+
+Now the desired information should show up for us:
+
+![](https://i.ibb.co/C6NSVYr/image.png)
