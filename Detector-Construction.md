@@ -148,9 +148,30 @@ In the previous illustration, we have added new variables that were not defined,
 
 ![](https://i.ibb.co/r2RjcqY/image.png)
 
+### Initialize variables in your source file `DetectorConstruction.cc`
+After defining the variables in the header `DetectorConstruction.hh`, you now need to initialize those variables and assign a value to them. For the dimensions of the shield, this is done under the constructor function `DetectorConstruction::DetectorConstruction()`. Same as always, copy-paste what is already there and tweak the variable names and the values assigned to them as you see fit:
 
+![](https://i.ibb.co/0DBw9TJ/image.png)
 
-Make sure you change the parameters of the World radius and length for the Shield to fit in it. Such information is defined both in the function `DetectorConstruction::DetectorConstruction()` and `G4VPhysicalVolume* DetectorConstruction::ConstructVolumes()`:
+You will also need to assign a material to `fShieldMater` under the function `void DetectorConstruction::DefineMaterials()`. In the illustration below, I used the G4Material `wood` that was defined in Example 1 and assign it to `fShieldMater`:
 
+![](https://i.ibb.co/y40S1pz/image.png)
 
-### 
+### IMPORTANT: Update the dimensions of the World to fit the new Shield
+
+As previously explained in this tutorial, all parts of the detector MUST be inside the mother volume (Our mother volume here is called World). As such, the dimensions of the World now have to be tweaked to accommodate for the newly added geometric part. In this rdecay02 project, you will notice that the dimensions of the World have been defined both under the constructor function `DetectorConstruction::DetectorConstruction()`, and the function `G4VPhysicalVolume* DetectorConstruction::ConstructVolumes()`. **Make sure that you have the exact same values on both!**
+
+![](https://i.ibb.co/cDmYd06/image.png)
+
+![](https://i.ibb.co/k5cR9mz/image.png)
+
+### Adding Geometries Checklist
+1. The shape (G4Box, G4Tubs etc...), logical volume (G4LogicalVolume*), and physical placement (G4PVPlacement) are defined.
+2. The dimensions of the shape are correctly identified.
+3. The new variables `fLogicShield`, `fShieldLength`, `fShieldThickness`, `fShieldMater` are defined in the Header file `DetectorConstruction.hh`.
+4. These newly defined variables are initialized and given a value.
+5. The material is initialized and given a value (`wood` in this example).
+6. The dimensions of the World allow the Shield and the rest of the detector to fit **inside** of it. Both locations where the world is defined have the exact same values.
+7. No errors when compiling.
+8. No errors when running the application.
+9. New geometry shows up when using visualization.
